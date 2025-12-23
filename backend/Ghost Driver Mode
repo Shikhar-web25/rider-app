@@ -1,0 +1,53 @@
+// // --- BACKEND FOR TESTING RIDER APP (Ghost Driver) ---
+// const express = require('express');
+// const http = require('http');
+// const { Server } = require('socket.io');
+// const cors = require('cors');
+
+// const app = express();
+// app.use(cors());
+
+// const server = http.createServer(app);
+// const io = new Server(server, { cors: { origin: "*", methods: ["GET", "POST"] } });
+
+// const generateOTP = () => Math.floor(1000 + Math.random() * 9000).toString();
+
+// io.on('connection', (socket) => {
+//   console.log('✅ User Connected:', socket.id);
+
+//   // 1. RIDER REQUESTS RIDE -> SERVER SIMULATES DRIVER
+//   socket.on('request_ride', (rideData) => {
+//     console.log(`🔔 Ride Requested. Searching for Ghost Driver...`);
+
+//     // Wait 3 seconds, then "Fake Accept"
+//     setTimeout(() => {
+//       const otp = generateOTP();
+      
+//       // Fake Driver Location (Near Pickup)
+//       let ghostLocation = {
+//         latitude: rideData.pickup.latitude - 0.002, 
+//         longitude: rideData.pickup.longitude - 0.002,
+//       };
+
+//       // Notify Rider
+//       io.to(socket.id).emit('ride_accepted', {
+//         driverId: "GHOST_DRIVER",
+//         driverLocation: ghostLocation,
+//         otp: otp,
+//         driverName: "Ghost Driver (Bot)",
+//         vehicleNumber: "TEST-8888"
+//       });
+//       console.log(`✅ Ghost Driver accepted. OTP: ${otp}`);
+
+//       // Simulate Driver Moving towards Rider
+//       const moveInterval = setInterval(() => {
+//         ghostLocation.latitude += 0.0002;
+//         ghostLocation.longitude += 0.0002;
+//         io.to(socket.id).emit('driver_live_location', ghostLocation);
+//       }, 2000);
+
+//     }, 3000);
+//   });
+// });
+
+// server.listen(3000, () => console.log(`👻 Ghost Driver Server running on port 3000`));

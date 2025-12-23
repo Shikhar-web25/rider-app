@@ -1,0 +1,69 @@
+// // --- BACKEND FOR TESTING DRIVER APP (Ghost Passenger) ---
+// const express = require('express');
+// const http = require('http');
+// const { Server } = require('socket.io');
+// const cors = require('cors');
+
+// const app = express();
+// app.use(cors());
+
+// const server = http.createServer(app);
+// const io = new Server(server, { cors: { origin: "*", methods: ["GET", "POST"] } });
+
+// let rides = {};
+// const generateOTP = () => Math.floor(1000 + Math.random() * 9000).toString();
+
+// io.on('connection', (socket) => {
+//   console.log('✅ User Connected:', socket.id);
+
+//   // 1. DRIVER GOES ONLINE -> SERVER CREATES FAKE REQUEST
+//   socket.on('driver_login', (location) => {
+//     console.log(`🚕 Driver Online. Spawning Ghost Passenger in 3 seconds...`);
+    
+//     setTimeout(() => {
+//         console.log("🔔 Sending Fake Request to Driver...");
+//         socket.emit('new_ride_request', {
+//             rideId: "GHOST_RIDE_" + Date.now(),
+//             riderId: "BOT_RIDER",
+//             pickup: { latitude: location.latitude + 0.002, longitude: location.longitude + 0.002 },
+//             destination: { latitude: location.latitude + 0.01, longitude: location.longitude + 0.01 },
+//             price: 250,
+//             distance: 5.2,
+//             vehicleType: 'mini'
+//         });
+//     }, 3000);
+//   });
+
+//   // 2. DRIVER ACCEPTS -> SERVER PRINTS OTP
+//   socket.on('accept_ride', ({ rideId }) => {
+//     const otp = generateOTP();
+//     rides[rideId] = { rideId, status: 'accepted', otp: otp };
+
+//     console.log(`\n=======================================`);
+//     console.log(`✅ DRIVER ACCEPTED GHOST RIDE`);
+//     console.log(`🔑 PASSENGER OTP IS:  [ ${otp} ]`);
+//     console.log(`👉 Enter this in your app to start trip`);
+//     console.log(`=======================================\n`);
+
+//     io.to(socket.id).emit('ride_status_update', { status: 'ACCEPTED' });
+//   });
+
+//   // 3. DRIVER VERIFIES OTP
+//   socket.on('verify_otp', ({ rideId, enteredOtp }) => {
+//     const ride = rides[rideId];
+//     if (ride && ride.otp === enteredOtp) {
+//       io.to(socket.id).emit('ride_status_update', { status: 'ON_TRIP' });
+//       console.log(`🚀 OTP Verified. Trip Started.`);
+//     } else {
+//       console.log(`❌ Wrong OTP. Driver entered: ${enteredOtp}`);
+//     }
+//   });
+
+//   // 4. DRIVER COMPLETES RIDE
+//   socket.on('complete_ride', ({ rideId }) => {
+//       console.log(`🏁 Ride Completed.`);
+//       delete rides[rideId];
+//   });
+// });
+
+// server.listen(3000, () => console.log(`👻 Ghost Passenger Server running on port 3000`));
